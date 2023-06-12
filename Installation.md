@@ -15,9 +15,16 @@ composer require itmm/sso
 ```bash
 php artisan vendor:publish --tag=sso
 ```
-5. Pada file `.env` tambahkan parameter berikut
+5. Tambahkan `'verified.sso' => \App\Http\Middleware\VerifySso::class,` pada `app/Http/Kernel.php`
+```bash
+protected $routeMiddleware = [
+    ...
+    'verified.sso' => \App\Http\Middleware\VerifySso::class,
+];
+```
+6. Pada file `.env` tambahkan parameter berikut
 ```bash
 JWT_KEY="[jwt key]"
 SSO_URL=[sso-url]:[sso-port]
 ```
-6. Jalankan perintah `php artisan optimize:clear`
+7. Jalankan perintah `php artisan optimize:clear`
