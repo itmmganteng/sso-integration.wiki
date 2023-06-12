@@ -11,9 +11,9 @@ composer require itmm/sso
 ];
 ```
 3. Jalankan perintah `composer dump-autoload atau composer du` pada command line
-4. Publish package menggunakan perintah
+4. Publish komponen package menggunakan perintah
 ```bash
-php artisan vendor:publish --tag=sso
+php artisan vendor:publish --tag=sso-components
 ```
 5. Tambahkan `'verified.sso' => \App\Http\Middleware\VerifySso::class,` pada `app/Http/Kernel.php`
 ```bash
