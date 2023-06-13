@@ -4,7 +4,7 @@
 composer require itmm/sso
 ```
 2. Tambahkan `Itmm\Sso\SsoServiceProvider::class,` pada `app.php`
-```bash
+```php
 'providers' => [
     ...
     Itmm\Sso\SsoServiceProvider::class,
@@ -12,18 +12,18 @@ composer require itmm/sso
 ```
 3. Jalankan perintah `composer dump-autoload atau composer du` pada command line
 4. Publish komponen package menggunakan perintah
-```bash
+```php
 php artisan vendor:publish --tag=sso-components --force
 ```
 5. Tambahkan `'verified.sso' => \App\Http\Middleware\VerifySso::class,` pada `app/Http/Kernel.php`
-```bash
+```php
 protected $routeMiddleware = [
     ...
     'verified.sso' => \App\Http\Middleware\VerifySso::class,
 ];
 ```
 6. Pada file `.env` tambahkan parameter berikut
-```bash
+```php
 JWT_KEY="[jwt key]"
 SSO_URL=[sso-url]:[sso-port]
 ```
